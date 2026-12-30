@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iamyourphotographer.com/sitemap.xml
+Sitemap: https://iamyourphotographer.com/sitemap-index.xml
