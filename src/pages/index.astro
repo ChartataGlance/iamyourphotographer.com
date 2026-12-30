@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site, categories, steps } from '../config';
+import { photos } from '../lib/photos';
+
+const hero = photos('hero').slice(0, 6);
+const cats = categories.map((c) => ({ ...c, cover: photos(c.slug)[0] }));
+const portfolio = photos('portfolio');
+const tiles = ['t1', 't2', 't3', 't4', 't5', 't6'].map((cls, i) => ({ cls, photo: portfolio[i], label: `Portfolio photo ${i + 1}` }));
+const about = photos('about')[0];
+const insta = photos('instagram').slice(0, 6);
+const marquee = [...categories, ...categories];
+---
+<Base>
+  <header class="hero" aria-label="Introduction">
+    <div class="slides" id="slides">
+      {hero.length ? hero.map((p, i) => (
+        <div class={`slide ${i === 0 ? 'on' : ''}`}>
+          <Photo photo={p} label="Hero photo" sizes="100vw" widths={[800, 1280, 1920, 2560]} eager={i === 0} />
+        </div>
+      )) : (
+        <div class="slide on"><Photo label="Hero photos – add to src/photos/hero" /></div>
+      )}
+    </div>
+    <div class="shade"></div>
+    <div class="hero-text">
+      <p class="eyebrow">{categories.map((c) => c.title).join(' · ')}</p>
+      <h1 class="display hero-h1">{site.tagline}</h1>
+      <p class="hero-sub">{site.intro}</p>
+      <div class="hero-btns">
+        <a href="#work" class="btn btn-gold">View portfolio</a>
+        <a href="/contact/" class="btn">Check my date</a>
+      </div>
+    </div>
+    <a href="#intro" class="scroll" aria-label="Scroll down">Scroll<span></span></a>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      {marquee.map((c) => <span>{c.title} ✦</span>)}
+      {marquee.map((c) => <span>{c.title} ✦</span>)}
+    </div>
+  </div>
+
+  <section id="intro" class="wrap intro reveal">
+    <h2>Real moments, <em>beautifully</em> kept – the laughter, the nerves, the light.</h2>
+    <p>{site.welcome}</p>
+  </section>
+
+  <section id="services" class="wrap cards">
+    {cats.map((c, i) => (
+      <a href={`/gallery/${c.slug}/`} class="card reveal">
+        <Photo photo={c.cover} label={`${c.title} photo`} sizes="(max-width: 700px) 100vw, 25vw" />
+        <div class="card-txt">
+          <p class="card-num">0{i + 1}</p>
+          <p class="card-title">{c.title}</p>
+          <p class="card-blurb">{c.blurb}</p>
+          <p class="card-go">Explore →</p>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <section id="work" class="wrap work">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="display sec-h2">Portfolio</h2>
+      </div>
+      <a href={`/gallery/${categories[0].slug}/`} class="link-line">View all galleries →</a>
+    </div>
+    <div class="mosaic">
+      {tiles.map((t) => (
+        <div class={`tile ${t.cls} reveal`}>
+          <Photo photo={t.photo} label={t.label} sizes="(max-width: 700px) 100vw, 50vw" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="booking" class="wrap steps-sec">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Simple booking</p>
+        <h2 class="display sec-h2">How it works</h2>
+      </div>
+      <a href="/contact/" class="link-line">Start on WhatsApp →</a>
+    </div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step reveal">
+          <span class="step-n">0{i + 1}</span>
+          <span class="step-t">{s.t}</span>
+          <span class="step-d">{s.d}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="about-pic reveal">
+      <div class="about-frame"></div>
+      <div class="about-img"><Photo photo={about} label="About photo" /></div>
+    </div>
+    <div class="about-txt reveal">
+      <p class="eyebrow">Behind the lens</p>
+      <h2>Hello, I'm <em>{site.photographer}</em></h2>
+      {site.about.map((p) => <p>{p}</p>)}
+      <p>{site.location}</p>
+      <a href="/contact/" class="btn">Work with me</a>
+    </div>
+  </section>
+
+  {site.reviews.length > 0 && (
+    <section class="wrap reviews reveal">
+      {site.reviews.slice(0, 3).map((r) => (
+        <figure>
+          <p class="q-mark" aria-hidden="true">“</p>
+          <blockquote>{r.quote}</blockquote>
+          <figcaption>{r.name}{r.detail && ` · ${r.detail}`}</figcaption>
+        </figure>
+      ))}
+    </section>
+  )}
+
+  {insta.length >= 3 && (
+    <section class="insta">
+      {site.instagram && <p class="insta-h"><a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">@{site.instagram}</a></p>}
+      <div class="insta-grid" style={`--n:${insta.length}`}>
+        {insta.map((p) => <div class="insta-cell"><Photo photo={p} label="Instagram" sizes="(max-width: 700px) 33vw, 17vw" widths={[320, 480, 640]} /></div>)}
+      </div>
+    </section>
+  )}
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <p class="eyebrow">{site.bookingNote}</p>
+        <h2 class="display cta-h">Let's create something timeless</h2>
+        <div class="cta-btns">
+          <a class="btn btn-gold" href="/contact/">Check my date</a>
+          {site.whatsapp && <a class="btn" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp me</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
+  .slides, .slide { position: absolute; inset: 0; }
+  .slide { opacity: 0; transition: opacity 1.6s ease; }
+  .slide.on { opacity: 1; }
+  .slide.on :global(.ph) { animation: kb 9s ease-out both; }
+  @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(12,11,10,.2) 0%, rgba(12,11,10,.75) 100%), linear-gradient(180deg, rgba(12,11,10,.5), transparent 25%); }
+  .hero-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px var(--pad) 80px; animation: rise 1.4s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .hero-h1 { max-width: 1100px; font-size: clamp(48px, 8vw, 108px); }
+  .hero-sub { margin: 24px 0 0; font: italic 500 clamp(20px, 2.2vw, 26px)/1.4 var(--serif); color: #dcd5c7; }
+  .hero-btns { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .scroll { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #cfc7b8; }
+  .scroll span { width: 1px; height: 44px; background: linear-gradient(var(--gold), transparent); }
+  @media (max-height: 760px) { .scroll { display: none; } }
+
+  .marquee { background: var(--gold); color: var(--bg); padding: 20px 0; overflow: hidden; white-space: nowrap; }
+  .mq-track { display: inline-flex; gap: 48px; padding-right: 48px; font: 400 28px var(--display); letter-spacing: .2em; text-transform: uppercase; animation: mq 40s linear infinite; }
+  .mq-track span { flex: none; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  .intro { padding-top: 140px; display: flex; flex-wrap: wrap; gap: 40px 96px; align-items: flex-end; }
+  .intro h2 { flex: 999 1 520px; margin: 0; font: 500 clamp(36px, 5vw, 64px)/1.08 var(--serif); }
+  .intro em, .about em { color: var(--gold); }
+  .intro p { flex: 1 1 300px; margin: 0; color: var(--muted); font-size: 18px; }
+
+  .cards { padding-top: 100px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { position: relative; display: block; height: 560px; overflow: hidden; }
+  .card :global(.ph) { position: absolute; inset: 0; transition: transform 1.2s ease; }
+  .card:hover :global(.ph) { transform: scale(1.06); }
+  .card-txt { position: absolute; inset: auto 0 0; padding: 120px 32px 32px; background: linear-gradient(transparent, rgba(12,11,10,.75) 35%, rgba(12,11,10,.95)); }
+  .card p { margin: 0; }
+  @media (max-width: 700px) { .card { height: 420px; } }
+  .card-num { font-size: 12px; letter-spacing: .4em; color: var(--gold); }
+  .card-title { margin: 8px 0 4px !important; font: 400 40px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
+  .card-blurb { font-size: 15px; color: var(--muted); }
+  .card-go { margin-top: 14px !important; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--text); }
+  .card:hover .card-go { color: var(--gold); }
+
+  .work { padding-top: 140px; }
+  .sec-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .sec-h2 { font-size: clamp(48px, 6vw, 72px); }
+  .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 110px; gap: 16px; }
+  .tile { overflow: hidden; }
+  .t1 { grid-column: span 7; grid-row: span 5; }
+  .t2 { grid-column: span 5; grid-row: span 3; }
+  .t3 { grid-column: span 5; grid-row: span 2; }
+  .t4, .t5, .t6 { grid-column: span 4; grid-row: span 4; }
+  @media (max-width: 760px) {
+    .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; gap: 8px; }
+    .t1 { grid-column: span 2; grid-row: span 2; }
+    .t2, .t3, .t4, .t5, .t6 { grid-column: span 1; grid-row: span 2; }
+    .t6 { grid-column: span 2; }
+  }
+
+  .steps-sec { padding-top: 140px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid var(--line); }
+  .step { display: flex; flex-direction: column; gap: 10px; padding: 32px 24px 8px 0; }
+  .step-n { font-size: 12px; letter-spacing: .4em; color: var(--gold); }
+  .step-t { font: 400 30px/1.1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .step-d { color: var(--muted); font-size: 15px; }
+
+  .about { padding-top: 140px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+  .about-pic { flex: 1 1 360px; position: relative; padding: 0 28px 28px 0; }
+  .about-frame { position: absolute; inset: 28px 0 0 28px; border: 1px solid var(--gold); }
+  .about-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .about-txt { flex: 999 1 420px; min-width: 0; }
+  .about-txt h2 { margin: 0 0 28px; font: 500 clamp(40px, 5vw, 60px)/1.08 var(--serif); }
+  .about-txt p:not(.eyebrow) { margin: 0 0 20px; max-width: 580px; color: var(--muted); font-size: 18px; }
+  .about-txt .btn { margin-top: 20px; }
+
+  .reviews { padding-top: 160px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; text-align: center; }
+  .reviews figure { margin: 0; }
+  .q-mark { margin: 0; font: 120px/0.6 var(--display); color: var(--gold); }
+  blockquote { margin: 24px 0; font: italic 500 28px/1.35 var(--serif); }
+  figcaption { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+
+  .insta { padding-top: 160px; }
+  .insta-h { margin: 0 0 28px; text-align: center; font-size: 13px; letter-spacing: .4em; text-transform: uppercase; }
+  .insta-grid { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 4px; }
+  .insta-cell { aspect-ratio: 1; overflow: hidden; }
+  @media (max-width: 700px) { .insta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .contact { padding: 160px 0; }
+  .cta { text-align: center; }
+  .cta-h { margin: 0 auto; max-width: 1000px; font-size: clamp(44px, 7vw, 88px); }
+  .cta-btns { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+</style>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('#slides .slide'));
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let i = 0;
+  if (slides.length > 1) {
+    setInterval(() => {
+      if (still.matches || document.hidden) return;
+      slides[i].classList.remove('on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('on');
+    }, 6000);
+  }
+</script>

@@ -1,0 +1,28 @@
+---
+// Shows an optimised photo, or a labelled placeholder until you add one.
+import { Image } from 'astro:assets';
+import type { Photo as P } from '../lib/photos';
+
+interface Props {
+  photo?: P;
+  label: string;
+  class?: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+}
+const { photo, label, class: cls = '', sizes = '(max-width: 800px) 100vw, 50vw', widths = [480, 800, 1200, 1600], eager = false } = Astro.props;
+---
+{photo ? (
+  <Image
+    src={photo.src}
+    alt={photo.alt}
+    class={`ph ${cls}`}
+    widths={widths.filter((w) => w <= photo.src.width).concat(widths.some((w) => w <= photo.src.width) ? [] : [photo.src.width])}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+) : (
+  <div class={`ph ph-empty ${cls}`} role="img" aria-label={`${label} (photo coming soon)`}><span>{label}</span></div>
+)}

@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, categories } from '../config';
+---
+<Base title="Contact & booking" description="Book I Am Your Photographer in London and across the UK: weddings, events, portraits and brand shoots. Send your details on WhatsApp and get a quick reply.">
+  <section class="wrap head">
+    <p class="eyebrow">{site.bookingNote}</p>
+    <h1 class="display">Let's plan your shoot</h1>
+    <p class="lead">Fill in a few details and press send – WhatsApp opens with your message ready. I'll reply with availability and a clear quote.</p>
+  </section>
+
+  <section class="wrap contact">
+    <div class="cards">
+      {site.whatsapp && (
+        <a class="card" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6z"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5"/></svg></span>
+          <span class="body"><span class="label">WhatsApp</span><b>Message me</b><small>Quickest for a quick question</small></span>
+        </a>
+      )}
+      {site.email && (
+        <div class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span class="body"><span class="label">Email</span><a href={`mailto:${site.email}`}><b class="mail">{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</b></a><small>Send ideas or mood boards any time</small></span>
+          <button type="button" class="copy" data-copy={site.email} aria-label="Copy email address">Copy</button>
+        </div>
+      )}
+      <div class="card">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="body"><span class="label">Reply time</span><b>Within 24 hours</b><small>Usually much sooner</small></span>
+      </div>
+      <div class="card">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <span class="body"><span class="label">Area</span><b>London</b><small>And across the UK</small></span>
+      </div>
+    </div>
+    <form class="wa-form" id="wa-form" data-wa={site.whatsapp}>
+      <p class="eyebrow">Booking enquiry</p>
+      <fieldset>
+        <legend>Type of shoot</legend>
+        <div class="chips">
+          {categories.map((c, i) => (
+            <label class="chip"><input type="radio" name="shoot" value={c.shoot} checked={i === 0} /><span>{c.title}</span></label>
+          ))}
+          <label class="chip"><input type="radio" name="shoot" value="Other" /><span>Other</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label>Your name<input name="name" autocomplete="name" maxlength="60" required /></label>
+        <label>Date (if known)<input name="date" type="date" /></label>
+      </div>
+      <label>Location<input name="place" placeholder="e.g. Ilford, venue name or postcode" maxlength="80" /></label>
+      <label>Tell me about it<textarea name="msg" rows="4" maxlength="600" placeholder="Number of guests, hours of coverage, ideas…"></textarea></label>
+      <button class="btn btn-gold send" type="submit">Send on WhatsApp</button>
+      <p class="note">Opens WhatsApp on your phone or computer. Nothing is stored on this website.</p>
+    </form>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: 180px; padding-bottom: 56px; text-align: center; }
+  .head h1 { font-size: clamp(48px, 8vw, 104px); }
+  .lead { margin: 20px auto 0; max-width: 620px; font: italic 500 clamp(20px, 2.2vw, 26px)/1.4 var(--serif); color: var(--muted); }
+  .contact { padding-bottom: 140px; display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .card { position: relative; display: flex; gap: 16px; align-items: flex-start; padding: 22px; border: 1px solid var(--line); background: var(--bg2); }
+  a.card:hover { border-color: var(--gold); color: inherit; }
+  .ic { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; }
+  .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .label { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .body b { font: 500 22px/1.3 var(--serif); overflow-wrap: anywhere; }
+  .body b.mail { font-size: 20px; overflow-wrap: normal; }
+  .body small { font-size: 13px; color: #8f877a; }
+  .copy { position: absolute; top: 12px; right: 12px; background: none; border: 1px solid #45433d; color: var(--muted); font-size: 12px; padding: 6px 10px; cursor: pointer; }
+  .wa-form { display: flex; flex-direction: column; gap: 22px; padding: 36px; border: 1px solid var(--line); background: var(--bg2); }
+  .wa-form .eyebrow { margin: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend, .wa-form label { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  legend { margin-bottom: 12px; }
+  .wa-form label { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } .wa-form { padding: 24px; } }
+  input:not([type=radio]), textarea { font: 16px var(--sans, Inter, sans-serif); color: var(--text); background: var(--bg); border: 1px solid #45433d; padding: 14px; letter-spacing: normal; text-transform: none; }
+  input:focus, textarea:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+  input[type=date] { color-scheme: dark; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { flex-direction: row !important; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: 10px 18px; border: 1px solid #45433d; cursor: pointer; color: var(--text); }
+  .chip input:checked + span { border-color: var(--gold); color: var(--bg); background: var(--gold); }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .send { align-self: flex-start; }
+  .note { margin: 0; font-size: 13px; color: #8f877a; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy || ''); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Press Ctrl+C'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  }));
+  const f = document.getElementById('wa-form') as HTMLFormElement | null;
+  if (f) {
+    const pre = new URLSearchParams(location.search).get('shoot');
+    if (pre) f.querySelectorAll<HTMLInputElement>('input[name=shoot]').forEach((r) => { if (r.value === pre) r.checked = true; });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const v = (k: string) => String(d.get(k) || '').trim();
+      const date = v('date') ? new Date(v('date') + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const lines = [`Hi, I'm ${v('name')} and I'd like to book a ${v('shoot').toLowerCase()} shoot.`];
+      if (date) lines.push(`Date: ${date}`);
+      if (v('place')) lines.push(`Location: ${v('place')}`);
+      if (v('msg')) lines.push('', v('msg'));
+      window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  }
+</script>
