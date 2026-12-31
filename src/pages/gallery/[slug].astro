@@ -10,11 +10,12 @@ export function getStaticPaths() {
 const { cat } = Astro.props;
 const list = photos(cat.slug);
 ---
-<Base title={`${cat.title} photography`} description={`${cat.title} photography by I Am Your Photographer – ${cat.blurb}.`}>
+<Base title={`${cat.single} photographer in London`} description={cat.description} image={list[0]?.src} crumb={cat.title}>
   <section class="wrap gal-head">
     <p class="eyebrow">Gallery</p>
     <h1 class="display">{cat.title}</h1>
     <p class="blurb">{cat.blurb}</p>
+    <div class="gal-text">{cat.text.map((p) => <p>{p}</p>)}</div>
     <nav class="tabs" aria-label="Galleries">
       {categories.map((c) => <a href={`/gallery/${c.slug}/`} aria-current={c.slug === cat.slug ? 'page' : undefined}>{c.title}</a>)}
     </nav>
@@ -51,6 +52,8 @@ const list = photos(cat.slug);
   .gal-head { padding-top: 180px; padding-bottom: 56px; text-align: center; }
   .gal-head h1 { font-size: clamp(56px, 9vw, 120px); }
   .blurb { margin: 16px 0 0; font: italic 500 24px var(--serif); color: var(--muted); }
+  .gal-text { max-width: 720px; margin: 28px auto 0; }
+  .gal-text p { margin: 0 0 14px; color: var(--muted); font-size: 17px; line-height: 1.7; }
   .tabs { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
   .tabs a { padding: 10px 0; border-bottom: 1px solid transparent; }
   .tabs a[aria-current] { color: var(--gold); border-color: var(--gold); }

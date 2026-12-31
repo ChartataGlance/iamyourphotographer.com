@@ -5,6 +5,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://iamyourphotographer.com',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ lastmod: new Date() })],
   server: { host: '127.0.0.1', port: 8102 },
 });
